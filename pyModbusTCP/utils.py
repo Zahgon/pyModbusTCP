@@ -20,12 +20,7 @@ def get_bits_from_int(val_int, val_size=16):
     :returns: list of boolean "bits" (the least significant first)
     :rtype: list
     """
-    bits = []
-    # populate bits list with bool items of val_int
-    for i in range(val_size):
-        bits.append(bool((val_int >> i) & 0x01))
-    # return bits list
-    return bits
+    pass
 
 
 # short alias
@@ -40,7 +35,7 @@ def byte_length(bit_length):
     :returns: the number of bytes
     :rtype: int
     """
-    return (bit_length + 7) // 8
+    pass
 
 
 def test_bit(value, offset):
@@ -53,8 +48,7 @@ def test_bit(value, offset):
     :returns: value of bit at offset position
     :rtype: bool
     """
-    mask = 1 << offset
-    return bool(value & mask)
+    pass
 
 
 def set_bit(value, offset):
@@ -67,8 +61,7 @@ def set_bit(value, offset):
     :returns: value of integer with bit set
     :rtype: int
     """
-    mask = 1 << offset
-    return int(value | mask)
+    pass
 
 
 def reset_bit(value, offset):
@@ -81,8 +74,7 @@ def reset_bit(value, offset):
     :returns: value of integer with bit reset
     :rtype: int
     """
-    mask = ~(1 << offset)
-    return int(value & mask)
+    pass
 
 
 def toggle_bit(value, offset):
@@ -95,8 +87,7 @@ def toggle_bit(value, offset):
     :returns: value of integer with bit inverted
     :rtype: int
     """
-    mask = 1 << offset
-    return int(value ^ mask)
+    pass
 
 
 ########################
@@ -118,25 +109,7 @@ def word_list_to_long(val_list, big_endian=True, long_long=False):
     :returns: list of 32 bits int value
     :rtype: list
     """
-    long_list = []
-    block_size = 4 if long_long else 2
-    # populate long_list (len is half or quarter of 16 bits val_list) with 32 or 64 bits value
-    for index in range(int(len(val_list) / block_size)):
-        start = block_size * index
-        long = 0
-        if big_endian:
-            if long_long:
-                long += (val_list[start] << 48) + (val_list[start + 1] << 32)
-                long += (val_list[start + 2] << 16) + (val_list[start + 3])
-            else:
-                long += (val_list[start] << 16) + val_list[start + 1]
-        else:
-            if long_long:
-                long += (val_list[start + 3] << 48) + (val_list[start + 2] << 32)
-            long += (val_list[start + 1] << 16) + val_list[start]
-        long_list.append(long)
-    # return long list
-    return long_list
+    pass
 
 
 # short alias
@@ -159,18 +132,7 @@ def long_list_to_word(val_list, big_endian=True, long_long=False):
     :returns: list of 16 bits int value
     :rtype: list
     """
-    word_list = []
-    # populate 16 bits word_list with 32 or 64 bits value of val_list
-    for val in val_list:
-        block_l = [val & 0xffff, (val >> 16) & 0xffff]
-        if long_long:
-            block_l.append((val >> 32) & 0xffff)
-            block_l.append((val >> 48) & 0xffff)
-        if big_endian:
-            block_l.reverse()
-        word_list.extend(block_l)
-    # return long list
-    return word_list
+    pass
 
 
 # short alias
@@ -191,18 +153,7 @@ def get_2comp(val_int, val_size=16):
     :rtype: int
     :raises ValueError: if mismatch between val_int and val_size
     """
-    # avoid overflow
-    if not (-1 << val_size - 1) <= val_int < (1 << val_size):
-        err_msg = 'could not compute two\'s complement for %i on %i bits'
-        err_msg %= (val_int, val_size)
-        raise ValueError(err_msg)
-    # test negative int
-    if val_int < 0:
-        val_int += 1 << val_size
-    # test MSB (do two's comp if set)
-    elif val_int & (1 << (val_size - 1)):
-        val_int -= 1 << val_size
-    return val_int
+    pass
 
 
 # short alias
@@ -219,7 +170,7 @@ def get_list_2comp(val_list, val_size=16):
     :returns: 2's complement result
     :rtype: list
     """
-    return [get_2comp(val, val_size) for val in val_list]
+    pass
 
 
 # short alias
@@ -242,10 +193,7 @@ def decode_ieee(val_int, double=False):
     :returns: float result
     :rtype: float
     """
-    if double:
-        return struct.unpack("d", struct.pack("Q", val_int))[0]
-    else:
-        return struct.unpack("f", struct.pack("I", val_int))[0]
+    pass
 
 
 def encode_ieee(val_float, double=False):
@@ -261,10 +209,7 @@ def encode_ieee(val_float, double=False):
     :returns: IEEE 32 bits (single precision) as Python int
     :rtype: int
     """
-    if double:
-        return struct.unpack("Q", struct.pack("d", val_float))[0]
-    else:
-        return struct.unpack("I", struct.pack("f", val_float))[0]
+    pass
 
 
 ################
@@ -278,16 +223,7 @@ def crc16(frame):
     :returns: CRC16
     :rtype: int
     """
-    crc = 0xFFFF
-    for item in frame:
-        next_byte = item
-        crc ^= next_byte
-        for _ in range(8):
-            lsb = crc & 1
-            crc >>= 1
-            if lsb:
-                crc ^= 0xA001
-    return crc
+    pass
 
 
 def valid_host(host_str):
@@ -300,24 +236,4 @@ def valid_host(host_str):
     :returns: True if host_str is valid
     :rtype: bool
     """
-    # IPv4 valid address ?
-    try:
-        socket.inet_pton(socket.AF_INET, host_str)
-        return True
-    except socket.error:
-        pass
-    # IPv6 valid address ?
-    try:
-        socket.inet_pton(socket.AF_INET6, host_str)
-        return True
-    except socket.error:
-        pass
-    # valid hostname ?
-    if len(host_str) > 255:
-        return False
-    # strip final dot, if present
-    if host_str[-1] == '.':
-        host_str = host_str[:-1]
-    # validate each part of the hostname (part_1.part_2.part_3)
-    re_part_ok = re.compile('(?!-)[a-z0-9-_]{1,63}(?<!-)$', re.IGNORECASE)
-    return all(re_part_ok.match(part) for part in host_str.split('.'))
+    pass
